@@ -1,5 +1,4 @@
-import { UserButton } from "@clerk/nextjs";
-import MainNav from "./main-nav";
+import SignOutButton from "./sign-out-button";
 import { Search, Bell } from "lucide-react";
 import { SearchInput } from "@/components/ui/search-input";
 
@@ -15,7 +14,7 @@ const Navbar = () => {
       </div>
       <div className="flex gap-x-4 items-center">
         <Bell className="text-slate-700" size={20} />
-        <UserButton />
+        <SignOutButton />
       </div>
     </div>
   );

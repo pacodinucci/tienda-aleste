@@ -1,8 +1,5 @@
-"use client";
-import React from "react";
+import { redirect } from "next/navigation";
 
-const AdminPage = ({ children }: { children?: React.ReactNode }) => {
-  return <div>{children}</div>;
-};
-
-export default AdminPage;
+export default function AdminPage() {
+  redirect("/admin/dashboard");
+}

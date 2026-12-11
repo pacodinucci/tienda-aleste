@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
 
 import db from "@/lib/db";
+import { getAdminSession } from "@/lib/admin-session";
 
 export async function PATCH(
   req: Request,
   { params }: { params: { productId: string } }
 ) {
+  if (!(await getAdminSession())) return new NextResponse("Unauthorized", { status: 401 });
+
   try {
     const body = await req.json();
     console.log({ body });
@@ -91,6 +94,8 @@ export async function DELETE(
   req: Request,
   { params }: { params: { productId: string } }
 ) {
+  if (!(await getAdminSession())) return new NextResponse("Unauthorized", { status: 401 });
+
   try {
     if (!params.productId) {
       return new NextResponse("Product ID es requerido.", { status: 400 });

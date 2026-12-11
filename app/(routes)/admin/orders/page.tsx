@@ -1,9 +1,11 @@
 import db from "@/lib/db";
+import { requireAdminSession } from "@/lib/admin-session";
 import React from "react";
 import OrdersClient from "./components/client";
 import { OrdersColumn, OrderItem } from "./components/columns";
 
 const OrdersPage = async () => {
+  await requireAdminSession();
   const orders = await db.order.findMany({
     include: {
       orderItems: true, // Asume que tienes una relación con orderItems

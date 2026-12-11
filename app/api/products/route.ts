@@ -1,8 +1,12 @@
 import postShipnowVariant from "@/app/actions/post-shipnow-variant";
 import db from "@/lib/db";
+import { getAdminSession } from "@/lib/admin-session";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
+  const session = await getAdminSession();
+  if (!session) return new NextResponse("Unauthorized", { status: 401 });
+
   try {
     const body = await req.json();
     const {
@@ -20,7 +24,6 @@ export async function POST(req: Request) {
       cellar,
       alcohol,
       ph,
-      user,
       discount,
       price,
       stock,
@@ -29,10 +32,6 @@ export async function POST(req: Request) {
       boxSize,
       weight,
     } = body;
-
-    if (!user) {
-      return new NextResponse("User not found", { status: 400 });
-    }
 
     if (
       !title ||
@@ -83,7 +82,7 @@ export async function POST(req: Request) {
         available,
         boxSize,
         weight,
-        userId: user.id,
+        userId: session.user.id,
       },
     });
 

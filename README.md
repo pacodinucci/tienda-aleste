@@ -29,6 +29,22 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
 
+## Acceso al panel de administración
+
+El panel usa Better Auth con PostgreSQL. Configurá `BETTER_AUTH_SECRET` con un secreto aleatorio de al menos 32 caracteres y `BETTER_AUTH_URL` con la URL principal del sitio (`http://localhost:3000` en local). El envío de enlaces usa `EMAIL_USER` y `EMAIL_PASS`.
+
+Para pasar a Better Auth, aplicá la migración y habilitá el correo del administrador con la conexión `DATABASE_URL` del entorno correspondiente.
+
+```bash
+npx prisma migrate deploy
+npx prisma generate
+npm run auth:provision -- admin@example.com
+```
+
+El comando conserva el ID de base de datos si el correo ya existe. Para el primer ingreso, abrí `/sign-in` y elegí **Crear o recuperar mi contraseña**. El enlace permite elegir una contraseña nueva. Repetí el comando de alta únicamente para los correos que deban tener acceso al panel.
+
+En producción, aplicá la migración y habilitá al administrador antes de publicar el cambio en Vercel. Conservá las variables de Clerk durante la transición para poder volver al despliegue anterior si hace falta.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.

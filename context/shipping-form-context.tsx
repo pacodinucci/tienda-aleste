@@ -1,6 +1,6 @@
 import React, { createContext, useContext } from "react";
 import { useForm, UseFormReturn } from "react-hook-form";
-import * as z from "zod";
+import * as z from "zod/v3";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 const formSchema = z

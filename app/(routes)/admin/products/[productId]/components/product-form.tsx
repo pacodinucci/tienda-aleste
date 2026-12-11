@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import * as z from "zod";
+import * as z from "zod/v3";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Product, User } from "@prisma/client";
+import { Product } from "@prisma/client";
 import { useParams, useRouter } from "next/navigation";
 import axios from "axios";
 import { toast } from "sonner";
@@ -33,7 +33,6 @@ import { wineTypes, boxes, discounts } from "@/lib/constants";
 
 interface ProductFormProps {
   initialData: Product | null;
-  user: User | null;
 }
 
 const formSchema = z.object({
@@ -92,7 +91,7 @@ const formSchema = z.object({
   boxSize: z.string(),
 });
 
-const ProductForm = ({ initialData, user }: ProductFormProps) => {
+const ProductForm = ({ initialData }: ProductFormProps) => {
   const router = useRouter();
   const params = useParams();
 
@@ -139,10 +138,9 @@ const ProductForm = ({ initialData, user }: ProductFormProps) => {
     };
 
     console.log({ transformedData });
-    console.log(user);
     try {
       if (!initialData) {
-        await axios.post("/api/products", { ...transformedData, user });
+        await axios.post("/api/products", transformedData);
         toast.success("Producto agregado.");
         router.push("/admin/products");
       } else {
